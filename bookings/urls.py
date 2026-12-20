@@ -45,4 +45,5 @@ urlpatterns = [
     path("sitemap.xml", views.sitemap, name="sitemap"),
     path("favicon.ico", lambda request: RedirectView.as_view(url=static("brand/favicon.svg"))(request)),
     path("healthz", views.health, name="health"),
+    path("tasks/daily/", views.daily, name="daily"),
 ]

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "regions": ["iad1"],
+  "buildCommand": "python manage.py migrate --noinput && python manage.py seed --sample-bookings",
+  "crons": [{ "path": "/tasks/daily/", "schedule": "30 8 * * *" }]
+}

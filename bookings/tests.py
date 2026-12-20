@@ -214,6 +214,15 @@ class WebTests(Frozen, TestCase):
         self.assertNotContains(vegan, "salmon")  # Its photo goes with it.
         self.assertContains(self.client.get("/menu/"), "photos/salmon")
 
+    def test_daily_task_needs_its_secret(self):
+        self.assertEqual(self.client.get("/tasks/daily/", headers={"Authorization": "Bearer "}).status_code, 404)
+        with override_settings(CRON_SECRET="s3cret-for-tests", DEMO_MODE=True):
+            self.assertEqual(self.client.get("/tasks/daily/").status_code, 404)
+            self.assertEqual(self.client.get("/tasks/daily/", headers={"Authorization": "Bearer wr\u00f6ng"}).status_code, 404)
+            self.assertFalse(Reservation.objects.exists())
+            self.assertEqual(self.client.get("/tasks/daily/", headers={"Authorization": "Bearer s3cret-for-tests"}).status_code, 200)
+            self.assertTrue(Reservation.objects.exists())
+
     def test_book_view_and_cancel(self):
         response = self.post(notes="<script>alert(1)</script>")
         self.assertEqual(response.status_code, 302)

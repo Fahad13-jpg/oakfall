@@ -28,12 +28,14 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if len(SECRET_KEY) < 43:  # 256 random bits in base64
     raise ImproperlyConfigured("SECRET_KEY is missing or too short. Run: python scripts/make_env.py")
 
-# Render sets RENDER_EXTERNAL_HOSTNAME to the address it gives the site.
-ALLOWED_HOSTS = csv("ALLOWED_HOSTS") + csv("RENDER_EXTERNAL_HOSTNAME") + (["localhost", "127.0.0.1"] if DEBUG else [])
+# Vercel sets VERCEL_PROJECT_PRODUCTION_URL to the address of the live site.
+ALLOWED_HOSTS = csv("ALLOWED_HOSTS") + csv("VERCEL_PROJECT_PRODUCTION_URL") + (["localhost", "127.0.0.1"] if DEBUG else [])
 CSRF_TRUSTED_ORIGINS = csv("CSRF_TRUSTED_ORIGINS")
 # How many reverse proxies in front of the app append to X-Forwarded-For. With 0 the header is ignored.
 TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "0"))
 DEMO_MODE = flag("DEMO_MODE")
+# Password the host's scheduler sends to run the daily clean-up. Without it that address does not exist.
+CRON_SECRET = os.environ.get("CRON_SECRET", "")
 
 INSTALLED_APPS = [
     "django.contrib.admin",

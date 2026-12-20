@@ -50,26 +50,26 @@ refuses to start without a strong `SECRET_KEY`.
 
 ## Deploy
 
-### Render and Neon, both free
+### Vercel and Neon
 
-1. Create a Postgres database at neon.com in AWS US East (N. Virginia) and copy its connection string.
-2. On Render choose **New > Blueprint** and pick this repository. `render.yaml` holds the setup.
-3. Fill in the three values it asks for: `DATABASE_URL` from Neon, and an `OWNER_USERNAME` and `OWNER_PASSWORD` of at
-   least 12 characters.
-4. When the site is live, sign in at `/staff/login/`, then delete `OWNER_PASSWORD` from Render.
-5. Check `TRUSTED_PROXY_COUNT` against the `X-Forwarded-For` header the app receives. Too low and visitors share rate
-   limits. Too high and a visitor could dodge them.
-
-The free plan sleeps after 15 minutes without visitors, and the next visit takes about a minute. Each start also
-refills the sample bookings and runs `purge_old`.
+1. Create a Postgres database on Neon in AWS US East (N. Virginia) and copy its pooled connection string.
+2. Import this repository on Vercel. `vercel.json` holds the setup: each deploy runs the migrations and the seed, and a
+   daily job deletes old guest details and refills the sample bookings.
+3. Add these for **Production** only, so preview deploys cannot reach the live data: `SECRET_KEY`, `DATABASE_URL`,
+   `DEMO_MODE=true`, `TRUSTED_PROXY_COUNT=1`, `CRON_SECRET`, `OWNER_USERNAME` and `OWNER_PASSWORD`.
+4. Once the owner account exists, remove `OWNER_PASSWORD`.
 
 ### Any other host with Python and Postgres
 
-Set the values in `.env.example`, including `ALLOWED_HOSTS`, then use the commands in `render.yaml`. Leave out
-`--sample-bookings` for a real restaurant, and schedule `python manage.py purge_old` daily, because the privacy page
-promises it.
+Set the values in `.env.example`, including `ALLOWED_HOSTS`, then:
 
-Confirmation emails are sent only when `EMAIL_HOST` is set.
+- Build: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
+- Release: `python manage.py migrate && python manage.py seed`
+- Start: `gunicorn config.wsgi`
+- Daily: `python manage.py purge_old`, because the privacy page promises it
+
+Set `TRUSTED_PROXY_COUNT` to the number of proxies that add to `X-Forwarded-For`. Too low and visitors share rate
+limits. Too high and a visitor could dodge them. Confirmation emails are sent only when `EMAIL_HOST` is set.
 
 ## Credits
 

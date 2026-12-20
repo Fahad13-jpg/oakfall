@@ -1,11 +1,14 @@
 from datetime import UTC, timedelta
 
+from django.conf import settings
 from django.contrib import messages
+from django.core.management import call_command
 from django.db import connection
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
@@ -317,3 +320,15 @@ def health(request):
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
     return HttpResponse("ok", content_type="text/plain")
+
+
+@never_cache
+@require_safe
+def daily(request):
+    """Run once a day by the host's scheduler. Deletes old guest details and, on the demo, refills the sample bookings."""
+    if not settings.CRON_SECRET or not constant_time_compare(request.headers.get("Authorization", ""), f"Bearer {settings.CRON_SECRET}"):
+        raise Http404
+    call_command("purge_old")
+    if settings.DEMO_MODE:
+        call_command("seed", sample_bookings=True)
+    return HttpResponse("done", content_type="text/plain")
