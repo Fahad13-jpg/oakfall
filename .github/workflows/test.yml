@@ -20,6 +20,7 @@ jobs:
     env:
       SECRET_KEY: only-for-automated-tests-0123456789-abcdefghijklmnopqrstuvwxyz
       DATABASE_URL: ${{ matrix.database }}
+      ALLOWED_HOSTS: localhost
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
