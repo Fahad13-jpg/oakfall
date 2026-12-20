@@ -1,0 +1,10 @@
+# Read instead of .gitignore. Local secrets, databases and build output must never be uploaded.
+.env
+.env.*
+.venv
+.vercel
+.git
+__pycache__
+*.sqlite3*
+staticfiles
+photos-src
