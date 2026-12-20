@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Private events | Oakfall{% endblock %}
+{% block description %}Host a birthday, work dinner or celebration at Oakfall for 9 to 48 guests.{% endblock %}
+{% block content %}
+<div class="split-head"><div class="page-head"><h1>Private events</h1><p>Celebrations, work dinners and weddings for 9 to {{ house.SEATS }} guests, cooked on the same oak fire.</p></div>
+{% include "_photo.html" with name="long-table" alt="A long table set with glasses, napkins and plates" eager=True sizes="(min-width: 900px) 55vw, 100vw" %}</div>
+<div class="two-up">
+  <div class="prose">
+    <h2>Group tables, 9 to 20 guests</h2>
+    <p>We join tables in one part of the dining room. You share a set menu of large cuts and sides from the grill.</p>
+    <h2>The whole restaurant, 21 to {{ house.SEATS }} guests</h2>
+    <p>The room is yours for the evening. We plan the menu, drinks and timing with you beforehand.</p>
+    <h2>How it works</h2>
+    <p>Send us the date and the number of guests. We will reply with availability, a menu and a price. Nothing is booked until you confirm.</p>
+  </div>
+  <form class="sheet-form" method="post">{% csrf_token %}
+    <h2>Ask about a date</h2>
+    <div class="fields">
+      {% for field in form.visible_fields %}{% if field.name != "website" %}{% if field.name == "name" or field.name == "message" %}{% include "_field.html" %}{% else %}{% include "_field.html" with half=True %}{% endif %}{% endif %}{% endfor %}
+    </div>
+    <div class="trap" aria-hidden="true"><label for="id_website">Leave this empty</label>{{ form.website }}</div>
+    <button class="button">Send inquiry</button>
+    <p class="hint">We use your details only to reply to you. See our <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+  </form>
+</div>
+{% endblock %}

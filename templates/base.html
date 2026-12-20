@@ -1,0 +1,64 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Oakfall | Wood-fired restaurant in Ashford, New York{% endblock %}</title>
+  <meta name="description" content="{% block description %}Steak, seafood and vegetables cooked over an open oak fire. See the menu and book a table online.{% endblock %}">
+  <meta name="theme-color" content="#17100e">
+  {% block head %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oakfall">
+  <meta property="og:title" content="Oakfall, a wood-fired restaurant">
+  <meta property="og:description" content="Steak, seafood and vegetables cooked over an open oak fire.">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'brand/share.jpg' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endblock %}
+  <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'brand/touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/young-serif.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% block header %}
+  <header class="site-header">
+    <a class="logo" href="{% url 'home' %}" aria-label="Oakfall, home">{% include "_logo.html" %}</a>
+    <nav class="wide-nav" aria-label="Main">{% include "_links.html" %}</nav>
+    <div class="header-actions">
+      <a class="button small" href="{% url 'reserve' %}"{% if request.resolver_match.url_name == 'reserve' %} aria-current="page"{% endif %}>Book a table</a>
+      <button class="nav-toggle" type="button" popovertarget="site-nav" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <div id="site-nav" popover>
+    <div class="panel-head"><a class="logo" href="{% url 'home' %}" aria-label="Oakfall, home">{% include "_logo.html" %}</a>
+      <button class="nav-toggle" type="button" popovertarget="site-nav" popovertargetaction="hide" aria-label="Close navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <nav aria-label="Mobile">{% include "_links.html" %}<a href="{% url 'find' %}"{% if request.resolver_match.url_name == 'find' %} aria-current="page"{% endif %}>Manage a booking</a></nav>
+    <a class="button wide" href="{% url 'reserve' %}">Book a table</a>
+    <p><a href="{{ house.PHONE_LINK }}">{{ house.PHONE }}</a></p>
+  </div>
+  {% endblock %}
+  <main id="main" tabindex="-1">
+    {% for message in messages %}<p class="message {{ message.tags }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="foot-brand">
+      <a class="logo" href="{% url 'home' %}" aria-label="Oakfall, home">{% include "_logo.html" %}</a>
+      <address>{{ house.STREET }}<br>{{ house.TOWN }}<br><a href="{{ house.PHONE_LINK }}">{{ house.PHONE }}</a><br><a href="mailto:{{ house.EMAIL }}">{{ house.EMAIL }}</a></address>
+    </div>
+    <div><h2>Opening hours</h2>{% include "_hours.html" %}</div>
+    <nav aria-label="Restaurant"><h2>Restaurant</h2>{% include "_links.html" %}</nav>
+    <nav aria-label="Bookings and policies"><h2>Bookings</h2>
+      <a href="{% url 'reserve' %}">Book a table</a><a href="{% url 'find' %}">Manage a booking</a><a href="{% url 'booking_policy' %}">Booking policy</a><a href="{% url 'privacy' %}">Privacy</a><a href="{% url 'accessibility' %}">Accessibility</a></nav>
+    <p class="fine">Oakfall is a fictional restaurant created as a portfolio project. Bookings do not reserve a real table. <a href="{% url 'staff_login' %}">Staff sign-in</a></p>
+    <p class="big-name" aria-hidden="true">Oakfall</p>
+  </footer>
+  {% endblock %}
+  <script src="{% static 'js/nav.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

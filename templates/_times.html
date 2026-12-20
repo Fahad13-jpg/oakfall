@@ -1,0 +1,10 @@
+{% if slots %}
+<div class="times">
+  {% for s in slots %}{% with value=s.time|time:"H:i" %}
+  <label class="choice"><input type="radio" name="time" value="{{ value }}" required {% if not s.available %}disabled{% elif value == chosen %}checked{% endif %}><span>{{ s.time|time:"g:i" }}<span class="visually-hidden"> PM{% if not s.available %}, not available{% endif %}</span></span></label>
+  {% endwith %}{% endfor %}
+</div>
+<p class="hint">PM times for {{ day|date:"l, F j" }}. Crossed-out times are not available.</p>
+{% else %}
+<p class="empty">We are closed on {{ day|date:"l, F j" }}. Please choose another day.</p>
+{% endif %}

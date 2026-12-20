@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Staff sign-in | Oakfall{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="ticket-page"><img src="{% static 'photos/chef-1600.webp' %}" alt="">
+<div class="narrow">
+  <h1>Staff sign-in</h1>
+  <form method="post">{% csrf_token %}
+    {% if form.non_field_errors %}<p class="error" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
+    <div class="field"><label for="id_username">Username</label>{{ form.username }}</div>
+    <div class="field"><label for="id_password">Password</label>{{ form.password }}</div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="button wide">Sign in</button>
+  </form>
+  {% if demo_mode %}
+  <form class="demo" method="post" action="{% url 'staff_demo' %}">{% csrf_token %}
+    <h2>View the demo</h2>
+    <p>See the booking system without an account. Guest details are hidden and changes are turned off.</p>
+    <button class="button ghost">Open demo</button>
+  </form>
+  {% endif %}
+</div></div>
+{% endblock %}

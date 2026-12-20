@@ -1,0 +1,10 @@
+<ul class="bookings">
+  {% for r in rows %}
+  <li id="r-{{ r.id }}" class="{{ r.status }}">
+    <p class="b-time">{% if show_date %}{{ r.starts_at|date:"D, M j" }}<br>{% endif %}{{ r.starts_at|date:"g:i A" }}</p>
+    <div class="b-who"><h3>{{ r.name }}, party of {{ r.party }}</h3><p>Table {{ r.table.label }}{% if may_edit %} | {{ r.reference }}{% endif %}{% if r.phone %} | {{ r.phone }}{% endif %}{% if r.email %} | {{ r.email }}{% endif %}</p>{% if r.notes %}<p class="b-note">{{ r.notes }}</p>{% endif %}</div>
+    <p class="status">{{ r.get_status_display }}</p>
+    {% if r.actions %}<form method="post" action="{% url 'staff_status' r.id %}">{% csrf_token %}{% for value, label in r.actions %}<button class="button small{% if not forloop.first %} ghost{% endif %}" name="status" value="{{ value }}" aria-label="{{ label }}: {{ r.name }}">{{ label }}</button>{% endfor %}</form>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

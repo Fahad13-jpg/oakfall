@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}staff{% endblock %}
+{% block header %}
+<header class="site-header">
+  <a class="logo" href="{% url 'staff_day' %}" aria-label="Oakfall, host stand">{% include "_logo.html" %}</a>
+  {% with here=request.resolver_match.url_name %}
+  <nav class="staff-nav" aria-label="Staff">
+    <a href="{% url 'staff_day' %}"{% if here == 'staff_day' %} aria-current="page"{% endif %}>Bookings</a>
+    <a href="{% url 'staff_enquiries' %}"{% if here == 'staff_enquiries' %} aria-current="page"{% endif %}>Inquiries{% if new_enquiries %} <span class="count">{{ new_enquiries }}<span class="visually-hidden"> new</span></span>{% endif %}</a>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Office</a>{% endif %}
+    <a href="{% url 'home' %}">Website</a>
+    <form method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button class="text-link">Sign out</button></form>
+  </nav>
+  {% endwith %}
+</header>
+{% endblock %}
+{% block content %}
+{% if not may_edit %}<p class="banner">You are viewing the demo. Guest details are hidden and changes are turned off.</p>{% endif %}
+{% block staff %}{% endblock %}
+{% endblock %}
+{% block footer %}{% endblock %}

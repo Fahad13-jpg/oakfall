@@ -1,0 +1,21 @@
+{% extends "staff/base.html" %}
+{% block title %}Inquiries | Oakfall host stand{% endblock %}
+{% block staff %}
+<div class="day-head"><div><h1>Inquiries</h1><p>{% if new_enquiries %}{{ new_enquiries }} waiting for a reply{% else %}Everything has been answered{% endif %}</p></div></div>
+{% if rows %}<ul class="enquiries">
+  {% for e in rows %}
+  <li{% if e.answered_at %} class="answered"{% endif %}>
+    <div>
+      <h2>{{ e.name }}</h2>
+      <p class="meta">{{ e.get_kind_display }}{% if e.event_date %} for {{ e.guests }} on {{ e.event_date|date:"F j, Y" }}{% endif %} | Received {{ e.created_at|date:"M j, g:i A" }}</p>
+      <p class="body">{{ e.message|linebreaksbr }}</p>
+      {% if e.answered_at %}<p class="meta">Answered {{ e.answered_at|date:"M j, g:i A" }}{% if e.answered_by and may_answer %} by {{ e.answered_by }}{% endif %}</p>{% endif %}
+    </div>
+    {% if may_answer %}<div class="e-actions">
+      <a class="button small" href="mailto:{{ e.email }}?subject=Your%20message%20to%20Oakfall">Reply by email</a>
+      <form method="post" action="{% url 'staff_answer' e.pk %}">{% csrf_token %}<button class="button ghost small">{% if e.answered_at %}Mark as new{% else %}Mark as answered{% endif %}</button></form>
+      {% if e.phone %}<p class="meta">{{ e.phone }}</p>{% endif %}
+    </div>{% endif %}
+  </li>{% endfor %}
+</ul>{% else %}<p class="empty staff-empty">No messages yet. They arrive here from the Contact and Private events pages.</p>{% endif %}
+{% endblock %}

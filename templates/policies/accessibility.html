@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Accessibility | Oakfall{% endblock %}
+{% block description %}Access at the restaurant and on this website.{% endblock %}
+{% block content %}
+<article class="policy"><h1>Accessibility</h1>
+<h2>At the restaurant</h2><p>The entrance, dining room and an accessible restroom are on one level. Assistance dogs are welcome. Tell us what you need in your booking, or call {{ house.PHONE }}.</p>
+<h2>On this website</h2><p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. The site can be used with a keyboard, works with text enlarged to 200%, and turns off animation if your device asks for reduced motion.</p>
+<h2>Report a problem</h2><p>If something does not work for you, <a href="{% url 'contact' %}">send us a message</a> or call. We can also take your booking by phone.</p></article>
+{% endblock %}

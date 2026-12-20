@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Book a table | Oakfall{% endblock %}
+{% block description %}Book a table at Oakfall online for up to eight guests. Free to book and free to cancel.{% endblock %}
+{% block content %}
+<div class="page-head compact"><h1>Book a table</h1><p>Booking is free. Already have one? <a href="{% url 'find' %}">Manage your booking</a>.</p></div>
+<form class="reserve" id="booking-form" method="post" action="{% url 'reserve' %}" data-times-url="{% url 'times' %}" data-busy="Booking your table…">
+  {% csrf_token %}{{ form.request_key }}
+  <div>{% include "_when.html" %}
+    <noscript><p class="hint">JavaScript is off, so the times shown are only for the selected date. To see another date, <a href="{% url 'home' %}">choose it on the home page</a>.</p></noscript>
+  </div>
+  <div>
+    <fieldset>
+      <legend>Time</legend>
+      {% if form.time.errors %}<p class="error spaced" role="alert">{{ form.time.errors.0 }}</p>{% endif %}
+      <div id="times" aria-live="polite">{% include "_times.html" %}</div>
+    </fieldset>
+    <fieldset class="contact">
+      <legend>Your details</legend>
+      {% for field in form %}{% if field.name in contact_fields %}{% if field.name == "email" or field.name == "phone" %}{% include "_field.html" with half=True %}{% else %}{% include "_field.html" %}{% endif %}{% endif %}{% endfor %}
+      <div class="trap" aria-hidden="true"><label for="id_website">Leave this empty</label>{{ form.website }}</div>
+    </fieldset>
+    <div>
+      <div class="stub" id="summary" hidden><p>Table for <b data-sum="party"></b></p><p data-sum="date"></p><p class="stub-time" data-sum="time"></p></div>
+      <button class="button wide" id="submit">Confirm booking</button>
+      <p class="hint">You can change or cancel online until two hours before. By booking you accept our <a href="{% url 'booking_policy' %}">booking policy</a> and <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/booking.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,17 @@
+<fieldset>
+  <legend>Guests</legend>
+  <div class="party">
+    {% for n in parties %}<label class="choice"><input type="radio" name="party" value="{{ n }}" {% if n == party %}checked{% endif %}><span>{{ n }}</span></label>{% endfor %}
+  </div>
+  <p class="hint">For 9 or more guests, see <a href="{% url 'events' %}">private events</a>.</p>
+</fieldset>
+<fieldset>
+  <legend>Date</legend>
+  <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="calendar">
+    {% for week in weeks %}{% for d in week %}{% if d %}
+    <label class="choice day"><input type="radio" name="date" value="{{ d.date|date:'Y-m-d' }}" {% if not d.open %}disabled{% elif d.date == day %}checked{% endif %}><span><span class="visually-hidden">{{ d.date|date:"l, F" }} </span>{% if d.new_month %}<small aria-hidden="true">{{ d.date|date:"M" }}</small>{% endif %}{{ d.date|date:"j" }}{% if not d.open %}<span class="visually-hidden">, closed</span>{% endif %}</span></label>
+    {% else %}<span></span>{% endif %}{% endfor %}{% endfor %}
+  </div>
+  {% if form.date.errors %}<p class="error">{{ form.date.errors.0 }}</p>{% endif %}
+</fieldset>

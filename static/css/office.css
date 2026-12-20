@@ -1,0 +1,14 @@
+/* Django admin in the restaurant's colors. The admin reads these variables itself. */
+@font-face { font-family: "Young Serif"; src: url("../fonts/young-serif.woff2") format("woff2"); font-display: swap; }
+html[data-theme], :root {
+  --primary: #8a1c10; --secondary: #17100e; --accent: #ff7a2f; --primary-fg: #fff;
+  --header-bg: #17100e; --header-color: #f3ece8; --header-link-color: #f3ece8; --header-branding-color: #f3ece8;
+  --breadcrumbs-bg: #2b211d; --breadcrumbs-fg: #d9cdc7; --breadcrumbs-link-fg: #fff;
+  --link-fg: #8a1c10; --link-hover-color: #5c120a; --link-selected-fg: #5c120a; --selected-row: #fff1e8; --selected-bg: #fff1e8;
+  --button-bg: #8a1c10; --button-hover-bg: #6e160c; --default-button-bg: #17100e; --default-button-hover-bg: #3a2c27;
+}
+html[data-theme="dark"] { --link-fg: #ff9b63; --link-hover-color: #ffbd98; --link-selected-fg: #ffbd98; --selected-row: #3a2018; --selected-bg: #3a2018; }
+@media (prefers-color-scheme: dark) { html[data-theme="auto"] { --link-fg: #ff9b63; --link-hover-color: #ffbd98; --link-selected-fg: #ffbd98; --selected-row: #3a2018; --selected-bg: #3a2018; } }
+.office-logo { display: flex; align-items: center; gap: .5rem; font: 400 1.5rem/1 "Young Serif", Georgia, serif; color: #f3ece8; text-decoration: none; }
+.office-logo .mark { width: 1.75rem; height: 1.75rem; fill: #ff7a2f; }
+.office-logo small { font: 400 .875rem/1 system-ui, sans-serif; opacity: .8; }

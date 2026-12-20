@@ -1,0 +1,8 @@
+{% extends "staff/base.html" %}
+{% block title %}Search | Oakfall host stand{% endblock %}
+{% block staff %}
+<div class="day-head"><h1>Search bookings</h1></div>
+<div class="toolbar"><form class="search" method="get" role="search"><label class="visually-hidden" for="q">Search bookings</label><input id="q" type="search" name="q" value="{{ query }}" placeholder="Name, phone, email or reference" required minlength="2"><button class="button small">Search</button></form></div>
+{% if rows %}<section><h2>{{ rows|length }} result{{ rows|length|pluralize }}{% if rows|length == 50 %} (latest 50 shown){% endif %}</h2>{% include "staff/_rows.html" with show_date=True %}</section>
+{% elif query %}<p class="empty staff-empty">No bookings match “{{ query }}”. Try part of the name or the last digits of the phone number.</p>{% endif %}
+{% endblock %}

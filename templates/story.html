@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Our story | Oakfall{% endblock %}
+{% block description %}How Oakfall cooks: one oak fire, a short menu and an open kitchen.{% endblock %}
+{% block body_class %}story{% endblock %}
+{% block content %}
+<section class="story-open">
+  <div>
+    <h1>We cook with wood, and not much else.</h1>
+    <p>There is no gas line in our kitchen. Everything hot on the menu is cooked on one grill, with one fire, in view of the dining room.</p>
+  </div>
+  {% include "_photo.html" with name="logs" alt="Split logs stacked to dry" eager=True %}
+</section>
+<section class="why">
+  <h2>Why oak?</h2>
+  <p>It burns slowly, gives a steady heat, and its mild smoke does not hide the food.</p>
+</section>
+<section class="timeline" aria-labelledby="day-title">
+  <h2 id="day-title">One day, one fire</h2>
+  <ol>
+    <li><p class="clock">12 PM</p><div><h3>The fire is lit</h3><p>Seasoned oak goes on the grill five hours before the first guests arrive. By dinner it has burned down to a deep bed of embers.</p></div>
+      {% include "_photo.html" with name="embers" alt="Oak burning down to red embers" sizes="(min-width: 900px) 42vw, 100vw" %}</li>
+    <li><p class="clock">3 PM</p><div><h3>The kitchen prepares</h3><p>Fish is cleaned and steaks are cut. Potatoes, beets and eggplant go into the ash, where they roast whole.</p></div>
+      {% include "_photo.html" with name="chef" alt="A cook finishing a plate under copper lamps" sizes="(min-width: 900px) 42vw, 100vw" %}</li>
+    <li><p class="clock">5 PM</p><div><h3>Doors open</h3><p>Fish and flatbread go over the flame, and large cuts cook slowly over the coals. We keep the menu short, so every dish gets the attention it needs.</p><a class="text-link" href="{% url 'menu' %}">View the menu</a></div>
+      {% include "_photo.html" with name="table" alt="A plated starter on a set table, with glasses and bread" sizes="(min-width: 900px) 42vw, 100vw" %}</li>
+    <li><p class="clock">9 PM</p><div><h3>The last tables</h3><p>The flames are low and the bar is busy. On Friday and Saturday we seat until 10 PM.</p></div>
+      {% include "_photo.html" with name="pour" alt="Whiskey being strained over a large ice cube" sizes="(min-width: 900px) 42vw, 100vw" %}</li>
+  </ol>
+</section>
+<section class="story-end">
+  <h2>Twelve tables, one grill</h2>
+  <p>The room seats {{ house.SEATS }}. Most tables have a view of the fire. Ask for one when you book and we will do our best.</p>
+  <a class="button" href="{% url 'reserve' %}">Book a table</a>
+</section>
+{% endblock %}

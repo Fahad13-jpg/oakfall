@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Oakfall{% endblock %}
+{% block content %}<div class="notice"><h1>Page not found</h1><p>The address may be wrong or the page may have moved. If you followed a booking link, check that you copied all of it, or find your booking with its reference.</p><a class="button" href="{% url 'find' %}">Find my booking</a> <a class="button ghost" href="{% url 'home' %}">Back to home</a></div>{% endblock %}

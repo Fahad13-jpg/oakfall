@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy | Oakfall{% endblock %}
+{% block description %}What personal details Oakfall collects, why, and for how long.{% endblock %}
+{% block content %}
+<article class="policy"><h1>Privacy policy</h1>
+<p>Oakfall is a fictional restaurant, but this website is real and stores what you enter. Please do not enter sensitive information.</p>
+<h2>What we collect</h2><p>When you book: your name, email, phone number, party size, date, time and any note you add. When you write to us: your name, email, message and, if you give them, your phone number and event details.</p>
+<h2>Why we collect it</h2><p>To manage your booking and to reply to you. We do not send marketing, sell your details or use them for advertising.</p>
+<h2>Who can see it</h2><p>Staff accounts that manage bookings. The public staff demo hides names, contact details and messages. Our hosting and email providers process the data for us.</p>
+<h2>How long we keep it</h2><p>We delete bookings and messages after {{ house.KEEP_DAYS }} days. To limit abuse we count requests for up to one day, using a scrambled form of your internet address that cannot be read back.</p>
+<h2>Cookies</h2><p>We use only the cookies the site needs: one protects forms from misuse, and one keeps staff signed in. There is no tracking or analytics.</p>
+<h2>Your choices</h2><p>Write to <a href="mailto:{{ house.EMAIL }}">{{ house.EMAIL }}</a> to ask for a copy of your details or to have them deleted.</p></article>
+{% endblock %}

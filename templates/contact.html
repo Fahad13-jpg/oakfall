@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Contact | Oakfall{% endblock %}
+{% block description %}Address, opening hours, phone number and answers to common questions about Oakfall.{% endblock %}
+{% block content %}
+<div class="split-head"><div class="page-head"><h1>Contact</h1><p>Send us a message or call. We answer the phone from 2 PM on the days we are open.</p></div>
+<img src="{% static 'photos/room-1600.webp' %}" srcset="{% static 'photos/room-800.webp' %} 800w, {% static 'photos/room-1600.webp' %} 1600w" sizes="(min-width: 900px) 55vw, 100vw" alt="The dining room, with dark timber, low lamps and tall windows"></div>
+<div class="two-up">
+  <div class="prose">
+    <h2>Find us</h2>
+    <address>{{ house.STREET }}<br>{{ house.TOWN }}</address>
+    <p><a href="{{ house.PHONE_LINK }}">{{ house.PHONE }}</a><br><a href="mailto:{{ house.EMAIL }}">{{ house.EMAIL }}</a></p>
+    <h2>Opening hours</h2>{% include "_hours.html" %}
+  </div>
+  <form class="sheet-form" method="post">{% csrf_token %}
+    <h2>Send a message</h2>
+    <div class="fields">
+      {% for field in form.visible_fields %}{% if field.name != "website" %}{% if field.name == "name" or field.name == "message" %}{% include "_field.html" %}{% else %}{% include "_field.html" with half=True %}{% endif %}{% endif %}{% endfor %}
+    </div>
+    <div class="trap" aria-hidden="true"><label for="id_website">Leave this empty</label>{{ form.website }}</div>
+    <button class="button">Send message</button>
+    <p class="hint">We use your details only to reply to you. See our <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+  </form>
+</div>
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Common questions</h2>
+  <div>
+    <details><summary>Do I need a booking?</summary><p>We recommend one, especially on Friday and Saturday. We seat walk-ins when a table is free.</p></details>
+    <details><summary>How long do I have the table?</summary><p>90 minutes for one or two guests, two hours for three or four, and two and a half hours for larger groups.</p></details>
+    <details><summary>Can you cater for allergies and diets?</summary><p>Yes. The <a href="{% url 'menu' %}">menu</a> shows allergens, and you can filter it for vegetarian, vegan and gluten-free dishes. Add allergies to your booking so the kitchen knows in advance.</p></details>
+    <details><summary>Are children welcome?</summary><p>Yes, at any time. High chairs are available. Please mention it in your booking.</p></details>
+    <details><summary>How do I change or cancel a booking?</summary><p>Use the link from your booking, or <a href="{% url 'find' %}">find your booking</a> with its reference and your email. You can do both online until two hours before.</p></details>
+    <details><summary>Is there parking?</summary><p>There is free street parking on Foundry Lane after 6 PM.</p></details>
+  </div>
+</section>
+{% endblock %}

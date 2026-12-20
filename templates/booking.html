@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Your booking | Oakfall{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="ticket-page">
+  <img src="{% static 'photos/cocktail-1600.webp' %}" alt="">
+  <div class="ticket">
+    {% if r.status == "cancelled" %}
+      <h1>Your booking is canceled</h1>
+      <p>Booking {{ r.reference }} for {{ r.starts_at|date:"l, F j" }} has been canceled. There is nothing to pay.</p>
+      <a class="button" href="{% url 'reserve' %}">Book a new table</a>
+    {% else %}
+      <h1>{% if r.status == "confirmed" and upcoming %}Your table is booked{% else %}Your visit{% endif %}</h1>
+      <dl>
+        <div><dt>Name</dt><dd>{{ r.name }}</dd></div>
+        <div><dt>Reference</dt><dd class="ref">{{ r.reference }}</dd></div>
+        <div><dt>Date</dt><dd>{{ r.starts_at|date:"l, F j" }}</dd></div>
+        <div><dt>Time</dt><dd>{{ r.starts_at|date:"g:i A" }} to {{ r.ends_at|date:"g:i A" }}</dd></div>
+        <div><dt>Guests</dt><dd>{{ r.party }}</dd></div>
+        <div><dt>Address</dt><dd>{{ house.STREET }}, {{ house.TOWN }}</dd></div>
+        {% if r.notes %}<div class="full"><dt>Your note</dt><dd>{{ r.notes }}</dd></div>{% endif %}
+      </dl>
+      {% if r.status == "confirmed" and upcoming %}
+      <p>{% if r.emailed %}We sent a confirmation to {{ r.email }}.{% elif r.email %}Write down your reference. You can return to this booking with the reference and your email.{% endif %}</p>
+      <div class="actions">
+        {% if can_cancel %}<a class="button" href="{% url 'move' token %}">Change booking</a>{% endif %}
+        <a class="button ghost" href="{% url 'calendar' token %}">Add to calendar</a>
+      </div>
+      {% if can_cancel %}
+      <details class="confirm"><summary>Cancel booking</summary>
+        <form method="post" action="{% url 'cancel' token %}">{% csrf_token %}<p>Your table will be released and this cannot be undone online.</p><button class="button danger">Cancel this booking</button></form>
+      </details>
+      {% else %}<p class="hint">It is less than two hours before your booking. To change or cancel it, call {{ house.PHONE }}.</p>{% endif %}
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

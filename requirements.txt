@@ -1,0 +1,8 @@
+Django>=5.2,<5.3
+argon2-cffi
+dj-database-url
+gunicorn; sys_platform != "win32"
+Pillow
+psycopg[binary]
+tzdata
+whitenoise

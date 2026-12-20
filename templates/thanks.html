@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Message sent | Oakfall{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}<div class="notice"><h1>Thank you. We have your message.</h1><p>We will reply by email, usually within two working days. If it is about a booking for today, please call {{ house.PHONE }}.</p><a class="button" href="{% url 'home' %}">Back to home</a></div>{% endblock %}

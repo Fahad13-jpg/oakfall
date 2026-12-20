@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Menu | Oakfall{% endblock %}
+{% block description %}The Oakfall dinner menu: wood-grilled steak, seafood, vegetables, desserts and drinks, with prices and allergens.{% endblock %}
+{% block body_class %}menu-page{% endblock %}
+{% block content %}
+<div class="menu-head">
+  <h1>Menu</h1>
+  <p>Served Tuesday to Sunday from 5 PM. Prices are in US dollars and do not include tax or tip.</p>
+</div>
+<div id="menu">
+  <div class="menu-bar">
+    <nav class="filters" aria-label="Filter by diet">
+      {% for key, label in diets %}<a href="{% url 'menu' %}{% if key %}?diet={{ key }}{% endif %}"{% if key == diet %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    <nav class="jump" aria-label="Menu sections">{% for s in stations %}<a href="#{{ s.key }}">{{ s.name }}</a>{% endfor %}</nav>
+  </div>
+  <p class="visually-hidden" role="status">{{ count }} dishes and drinks shown</p>
+  {% for s in stations %}
+  <section class="menu-station {{ s.key }}{% if not s.dish %} no-photo{% endif %}" id="{{ s.key }}" aria-labelledby="{{ s.key }}-title">
+    {% if s.dish %}<figure>{% include "_photo.html" with name=s.dish.photo alt=s.dish.alt eager=forloop.first %}<figcaption>{{ s.dish.name }}</figcaption></figure>{% endif %}
+    <div class="menu-list">
+      <h2 id="{{ s.key }}-title">{{ s.name }}</h2>
+      <p>{{ s.line }}</p>
+      <ul class="dishes">
+        {% for item in s.items %}
+        <li{% if not item.available %} class="gone"{% endif %}>
+          <h3>{{ item.name }}</h3>
+          <p class="price">{% if item.available %}${{ item.price|floatformat }}{% else %}Sold out{% endif %}</p>
+          <p>{{ item.description }}</p>
+          <p class="diet">{% if item.diet %}{{ item.get_diet_display }}{% endif %}{% if item.diet and item.gluten_free %}, gluten-free{% elif item.gluten_free %}Gluten-free{% endif %}{% if item.allergens %}{% if item.diet or item.gluten_free %}. {% endif %}Contains {{ item.allergens }}{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% empty %}<p class="menu-note">No dishes match this filter today. Call us on {{ house.PHONE }} and we will tell you what we can prepare.</p>
+  {% endfor %}
+</div>
+<div class="menu-note">
+  <h2>Allergies</h2>
+  <p>All dishes are prepared in one kitchen, so we cannot guarantee that any dish is free from allergens. Please tell us about allergies when you book and again when you order.</p>
+  <a class="button" href="{% url 'reserve' %}">Book a table</a>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/menu.js' %}" defer></script>{% endblock %}

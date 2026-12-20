@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | Oakfall{% endblock %}
+{% block content %}<div class="notice"><h1>{{ title }}</h1><p>{{ message }}</p><a class="button" href="{% url 'home' %}">Back to home</a></div>{% endblock %}

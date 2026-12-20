@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Change your booking | Oakfall{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="page-head compact"><h1>Change your booking</h1><p>Current booking: {{ r.starts_at|date:"l, F j" }} at {{ r.starts_at|date:"g:i A" }} for {{ r.party }}. You keep it until you save a new one.</p></div>
+<form class="reserve" id="booking-form" method="post" data-times-url="{% url 'move_times' token %}" data-busy="Saving…">
+  {% csrf_token %}
+  <div>{% include "_when.html" %}</div>
+  <div>
+    <fieldset>
+      <legend>Time</legend>
+      {% if form.time.errors %}<p class="error spaced" role="alert">{{ form.time.errors.0 }}</p>{% endif %}
+      <div id="times" aria-live="polite">{% include "_times.html" %}</div>
+    </fieldset>
+    <div><div class="stub" id="summary" hidden><p>Table for <b data-sum="party"></b></p><p data-sum="date"></p><p class="stub-time" data-sum="time"></p></div>
+      <button class="button wide" id="submit">Save changes</button>
+      <p><a class="text-link" href="{% url 'booking' token %}">Keep my current booking</a></p></div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/booking.js' %}" defer></script>{% endblock %}

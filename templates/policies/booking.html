@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Booking policy | Oakfall{% endblock %}
+{% block description %}How bookings, changes and cancellations work at Oakfall.{% endblock %}
+{% block content %}
+<article class="policy"><h1>Booking policy</h1>
+<h2>Making a booking</h2><p>You can book online for up to {{ house.MAX_PARTY }} guests and up to {{ house.BOOKING_DAYS }} days ahead, until one hour before. Booking is free and we do not ask for card details. For larger groups, see <a href="{% url 'events' %}">private events</a>.</p>
+<h2>Your table time</h2><p>We hold the table for 90 minutes for one or two guests, two hours for three or four, and two and a half hours for five to eight.</p>
+<h2>Arriving late</h2><p>Please call if you are running late. We keep your table for 20 minutes after your booking time.</p>
+<h2>Changing or canceling</h2><p>You can change or cancel online until two hours before, using your booking link or the <a href="{% url 'find' %}">manage a booking</a> page. After that, please call {{ house.PHONE }}. There is no cancellation fee.</p>
+<h2>Booking limit</h2><p>One email address can have {{ house.MAX_ACTIVE_PER_EMAIL }} upcoming bookings at a time.</p></article>
+{% endblock %}

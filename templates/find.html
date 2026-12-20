@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Manage a booking | Oakfall{% endblock %}
+{% block description %}View, change or cancel your booking at Oakfall.{% endblock %}
+{% block content %}
+<div class="ticket-page"><img src="{% static 'photos/pour-1600.webp' %}" alt="">
+<div class="narrow"><h1>Manage a booking</h1>
+  <p>Enter the reference shown on your booking page and the email you used.</p>
+  <form method="post">{% csrf_token %}
+    {% if form.non_field_errors %}<p class="error" role="alert">{{ form.non_field_errors.0 }}</p>{% endif %}
+    {% include "_field.html" with field=form.reference %}{% include "_field.html" with field=form.email %}
+    <button class="button wide">Find my booking</button>
+  </form>
+  <p class="hint">No reference? Call {{ house.PHONE }}.</p></div></div>
+{% endblock %}

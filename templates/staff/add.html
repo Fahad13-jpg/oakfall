@@ -1,0 +1,23 @@
+{% extends "staff/base.html" %}{% load static %}
+{% block title %}Add booking | Oakfall host stand{% endblock %}
+{% block staff %}
+<div class="day-head"><div><h1>Add booking</h1><p>For phone calls and walk-ins. Only the name is required.</p></div></div>
+<form class="reserve" id="booking-form" method="post" data-times-url="{% url 'staff_add_times' %}" data-busy="Saving…">
+  {% csrf_token %}{{ form.request_key }}
+  <div>{% include "_when.html" %}</div>
+  <div>
+    <fieldset>
+      <legend>Time</legend>
+      {% if form.time.errors %}<p class="error spaced" role="alert">{{ form.time.errors.0 }}</p>{% endif %}
+      <div id="times" aria-live="polite">{% include "_times.html" %}</div>
+    </fieldset>
+    <fieldset class="contact">
+      <legend>Guest details</legend>
+      {% for field in form %}{% if field.name in contact_fields %}{% if field.name == "email" or field.name == "phone" %}{% include "_field.html" with half=True %}{% else %}{% include "_field.html" %}{% endif %}{% endif %}{% endfor %}
+      <div class="trap" aria-hidden="true"><label for="id_website">Leave this empty</label>{{ form.website }}</div>
+    </fieldset>
+    <button class="button wide" id="submit">Save booking</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/booking.js' %}" defer></script>{% endblock %}
